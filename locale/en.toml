@@ -3,6 +3,8 @@
 "manifest.name" = "Generate Playlist"
 
 "ui.action.generate_playlist.title" = "Generate playlist"
+"ui.dialog.multiple_albums.text" = "This will create a single playlist containing {count} albums.  Continue?"
+"ui.dialog.multiple_albums.title" = "Multiple Albums"
 "ui.dialog.no_files.text" = "There are no audio files matched to any of the selected albums, so no playlist entries to write."
 "ui.dialog.no_files.title" = "No Files"
 "ui.dialog.save_error.text" = "Error writing the playlist file.\n\nFile: %s\n\nError: %s"

@@ -82,12 +82,14 @@ class GeneratePlaylist(BaseAction):
             return
 
         first_album = None
+        albums_with_files = set()
 
         # Find common path of all files to set default playlist save location
         files = []
         for album in objs:
             for track in album.tracks:
                 if track.files:
+                    albums_with_files.add(album.id)
                     for f in track.files:
                         files.append(f.filename)
                     first_album = first_album or album
@@ -103,6 +105,20 @@ class GeneratePlaylist(BaseAction):
                 QtWidgets.QMessageBox.StandardButton.Ok,
                 QtWidgets.QMessageBox.StandardButton.Ok,
             )
+
+            return
+
+        album_count = len(albums_with_files)
+        if album_count > 1 and QtWidgets.QMessageBox.warning(
+            self.api.tagger.window,
+            self.api.tr('ui.dialog.multiple_albums.title', "Multiple Albums"),
+            self.api.tr(
+                'ui.dialog.multiple_albums.text',
+                "This will create a single playlist containing {count} albums.  Continue?",
+            ).format(count=album_count),
+            QtWidgets.QMessageBox.StandardButton.Ok | QtWidgets.QMessageBox.StandardButton.Cancel,
+            QtWidgets.QMessageBox.StandardButton.Cancel,
+        ) != QtWidgets.QMessageBox.StandardButton.Ok:
 
             return
 
@@ -167,6 +183,8 @@ class GeneratePlaylist(BaseAction):
 
         try:
             playlist.write()
+            extra = f" containing {album_count} albums" if album_count > 1 else ""
+            self.api.logger.info(f"Wrote playlist{extra}: {filename}")
 
         except OSError as ex:
             self.api.logger.error(f"Error writing the playlist file: {filename}  ({ex})")
