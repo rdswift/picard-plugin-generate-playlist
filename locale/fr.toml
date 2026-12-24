@@ -1,6 +1,7 @@
 "manifest.description" = "Ce plugin permet à l'utilisateur de créer une liste de lecture à partir d'albums sélectionnés dans Picard. Le résultat est enregistré dans un fichier `*.m3u8` contenant du texte encodé en UTF-8."
 "manifest.long_description" = "Ce plugin permet à l'utilisateur de générer une liste de lecture à partir d'albums sélectionnés dans Picard. Le résultat est enregistré dans un fichier `*.m3u8` contenant du texte encodé en UTF-8. Des chemins d'accès relatifs sont utilisés lorsque les fichiers audio se trouvent dans le même répertoire que la liste de lecture ; dans le cas contraire, ce sont des chemins d'accès absolus (complets) qui sont utilisés.\n\nCe plugin est basé sur le plugin « Generate M3U playlist » de Picard v2, créé par Francis Chin, Sambhav Kothari et Chris Hylen, et a été adapté pour fonctionner avec Picard v3 par Bob Swift."
 "manifest.name" = "Créer une liste de lecture"
+"manifest.translator" = "Traduit à l'aide de DeepL"
 
 "ui.action.generate_playlist.title" = "Créer une liste de lecture"
 "ui.dialog.multiple_albums.text" = "Cela créera une seule liste de lecture contenant {count} albums.  Voulez-vous continuer ?"
